@@ -311,7 +311,9 @@ margin-atlas-mysql/                   # branch: main, earlier MySQL implementati
 │   ├── 15_verify_database.sql
 │   ├── 16_create_order_economics_view.sql
 │   ├── 17_create_daily_channel_economics_view.sql
-│   └── 21_analyze_90_day_repeat_purchase.sql
+│   ├── 21_analyze_90_day_repeat_purchase.sql
+│   ├── analytics/                    # executable SQL marts and contracts
+│   └── tests/load_snapshot.sql       # isolated MySQL fixture loader
 ├── data/
 │   ├── raw/                         # generated products, customers, orders and media
 │   ├── processed/                   # cleaned / prepared loader inputs
