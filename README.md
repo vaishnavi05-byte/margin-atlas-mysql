@@ -1,5 +1,9 @@
 # Margin Atlas
 
+**SQL / MySQL · Python · Power BI / DAX**
+
+**Review the SQL:** [Query guide, business questions and execution order](sql/README.md) · [Current-suite interview walkthrough](https://github.com/vaishnavi05-byte/margin-atlas-mysql/blob/codex/decision-studio/docs/interview-walkthrough.md)
+
 ## Current twelve-page dashboard suite
 
 The current flagship is **[Margin Atlas Decision Studio](https://github.com/vaishnavi05-byte/margin-atlas-mysql/tree/codex/decision-studio)**: 12 native Power BI analytical pages, 73 DAX measures, SQL/Python reconciliation and automated checks. It uses an explicitly synthetic snapshot of 30,000 orders, 60,209 line items and 60 products.

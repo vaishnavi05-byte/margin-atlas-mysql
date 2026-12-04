@@ -1,0 +1,2 @@
+# GitHub classifies SQL as data; include the actual MySQL source in language stats.
+*.sql linguist-language=SQL linguist-detectable=true
