@@ -14,11 +14,11 @@ jobs:
         options: >-
           --health-cmd="mysqladmin ping -h localhost -uroot -pportfolio-ci-only"
           --health-interval=10s --health-timeout=5s --health-retries=12
-    env:
-      SQL_CONTAINER: ${{ job.services.mysql.id }}
     steps:
       - uses: actions/checkout@v4
       - name: Load committed CSV snapshot into an isolated database
+        env:
+          SQL_CONTAINER: ${{ job.services.mysql.id }}
         shell: bash
         run: |
           set -euo pipefail
@@ -29,6 +29,8 @@ jobs:
           docker exec -e MYSQL_PWD=portfolio-ci-only "$SQL_CONTAINER" mysql -uroot -e "CREATE DATABASE portfolio_sql_qa; SET GLOBAL local_infile=ON;"
           docker exec -w /portfolio -e MYSQL_PWD=portfolio-ci-only -i "$SQL_CONTAINER" mysql -uroot --local-infile=1 portfolio_sql_qa < sql/tests/load_snapshot.sql
       - name: Execute SQL views and frozen-snapshot assertions
+        env:
+          SQL_CONTAINER: ${{ job.services.mysql.id }}
         shell: bash
         run: |
           set -euo pipefail
@@ -38,6 +40,8 @@ jobs:
           docker exec -e MYSQL_PWD=portfolio-ci-only -i "$SQL_CONTAINER" mysql -uroot portfolio_sql_qa < sql/analytics/08_snapshot_assertions.sql
           docker exec -e MYSQL_PWD=portfolio-ci-only "$SQL_CONTAINER" mysql -uroot --batch portfolio_sql_qa -e "SELECT * FROM analytics_reconciliation; SELECT * FROM analytics_quality_checks;" > sql-validation.tsv
       - name: Reject a deliberately corrupted fixture and verify rollback
+        env:
+          SQL_CONTAINER: ${{ job.services.mysql.id }}
         shell: bash
         run: |
           set -euo pipefail
