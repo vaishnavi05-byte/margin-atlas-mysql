@@ -29,3 +29,8 @@ Schema/view creation uses an appropriately privileged local MySQL account. Pytho
 “I used MySQL dimensions and facts to reconcile order economics, retain daily/channel marketing spend, and analyze mature returns and complete-window customer cohorts. Python handled synthetic generation, cleaning and export; SQL defines the relational and analytical logic. The data is simulated, so findings are descriptive portfolio results.”
 
 Explain one item-to-order reconciliation, one marketing-grain decision and one complete-cohort denominator directly from these files. See [architecture](../docs/architecture.md), [data dictionary](../docs/data-dictionary.md), [audit logs](../data/audit) and the [current report walkthrough](https://github.com/vaishnavi05-byte/margin-atlas-mysql/blob/codex/decision-studio/docs/interview-walkthrough.md).
+
+
+## SQL-first implementation
+
+[Read the new SQL implementation and MySQL execution guide](../docs/sql-first-analysis.md).

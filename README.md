@@ -14,6 +14,10 @@ The redesigned midnight-blue, turquoise and coral workspace adds independent per
 
 Product merchandise margin is before refunds and shared costs; scenarios are hypothetical, not achieved savings. The earlier MySQL implementation is preserved below.
 
+## SQL analysis implementation
+
+The project includes an independently executable SQL analysis layer, with source-to-mart contracts and a MySQL integration workflow. **All Python remains present and counted.** [SQL implementation, execution steps and evidence](docs/sql-first-analysis.md).
+
 ## Project guide
 
 [Current twelve-page suite](https://github.com/vaishnavi05-byte/margin-atlas-mysql/tree/codex/decision-studio) · [Data volume](#approximate-data-volume) · [Data architecture](#data-architecture) · [Repository structure](#repository-structure) · [Data dictionary](docs/data-dictionary.md)
