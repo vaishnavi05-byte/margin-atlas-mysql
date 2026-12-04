@@ -45,9 +45,9 @@ The first release investigated negative-order contribution and intervention econ
 - `python scripts/verify_native_results.py` reconciles both core and commerce native evidence. In CI this checks the saved evidence; it does not rerun Desktop.
 - `python scripts/expand_dashboard_suite.py` is an optional authoring helper. Use `--report-only` to rebuild visual definitions without changing model definitions. It is not required for a normal refresh.
 
-## Resume wording
+## Resume wording for the current release
 
-"Developed an 11-page Power BI suite with 60 DAX measures covering channel economics, promotions, payment and fulfilment, product baskets, delivery and retention."
+"Developed a 12-page Power BI suite with 73 DAX measures covering channel economics, promotions, payment and fulfilment, product baskets, delivery, retention and independent period comparisons."
 
 Keep this under the single Margin Atlas Decision Studio project. The separate Olist Excel/SQL project remains a second project. Do not count pages as separate projects or describe this synthetic portfolio as client work.
 

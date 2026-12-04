@@ -1,5 +1,7 @@
 # Interview walkthrough
 
+Current delivery: **12 pages and 73 measures**, with the Premium PBIX. Start with [the SQL review guide](../sql/README.md) for query ownership, setup order and executed reconciliation evidence.
+
 ## A five-minute demonstration
 
 1. **Business problem (30 seconds):** A sales dashboard alone does not tell an operations manager which contribution issue to investigate. This project traces sales into variable contribution and ranks mutually exclusive category-region segments.
@@ -31,10 +33,21 @@ Choose one operational intervention after reviewing return reasons. Define eligi
 ## Resume wording you can substantiate
 
 - Built an eight-table MySQL/Python workflow for 30,000 synthetic orders and 60,209 items; reconciled line/order finances and validated dashboard measures across SQL, Python and native DAX.
-- Developed a seven-page Power BI report with dynamic segment ranking, mature return-rate intervals, complete 90-day cohorts, drillthrough and interactive intervention-cost scenarios.
+- Developed a 12-page Power BI report with 73 DAX measures covering dynamic segment ranking, mature return-rate intervals, complete 90-day cohorts, commerce diagnostics, independent period comparisons, drillthrough and intervention-cost scenarios.
 - Identified 4,159 negative-contribution orders and prioritized non-overlapping investigation segments; separated INR 4.70 million of observed synthetic exposure from hypothetical recovery assumptions.
 
 Use only features you can independently demonstrate and explain. Do not claim a percentage profit improvement, client engagement or deployed production pipeline from this simulation. Add the repository URL only after publication is verified.
+
+## SQL questions to demonstrate directly
+
+| Question | Source and explanation |
+|---|---|
+| Why use a calendar spine before `LAG`? | `sql/20_business_diagnostics.sql` retains zero-order months, so month-to-month comparisons do not jump over an absent month. |
+| What does the sample guard do before ranking? | `sql/decision_workbench_mysql.sql` filters to at least 100 mature orders before `DENSE_RANK` orders eligible segments by negative exposure. |
+| Why are line totals checked separately? | Gross, discounts and COGS reconcile at `order_id`; order-level refunds and logistics cannot be repeated once per item. |
+| How are mature cohorts selected? | First delivered-outcome order by `ROW_NUMBER`; the end of its cohort month plus 90 days must be within the snapshot. A repeat must be placed and delivered before the individual 90-day boundary. |
+| What is safe to join to marketing? | Day/channel aggregates. Product/customer attribution is not available; a direct item join would multiply spend. |
+| Did you execute these SQL queries? | Open the saved core and commerce validation records. Distinguish their recorded MySQL execution from a current CI check of saved evidence. |
 
 ## Practice tasks
 

@@ -1,0 +1,6 @@
+# GitHub classifies SQL as data; include the actual MySQL source in language stats.
+*.sql linguist-language=SQL linguist-detectable=true
+
+# This reproducible file contains a generated schema and bulk INSERT snapshot.
+# Keep it available for setup without counting generated data as authored query code.
+sql/00_rebuild_mysql.sql linguist-generated=true
