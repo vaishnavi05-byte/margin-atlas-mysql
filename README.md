@@ -14,6 +14,20 @@ The included **synthetic** snapshot contains 30,000 orders, 60,209 line items an
 
 ![Business pulse](docs/images/Business%20pulse.png)
 
+## Project guide
+
+[Data volume](#dataset-and-approximate-data-volume) · [Architecture](#data-architecture) · [Repository structure](#repository-structure) · [Findings](#findings) · [Reproduce](#reproduce) · [Data dictionary](docs/data-dictionary.md)
+
+## Business questions and workflow
+
+- Which category-region segments contribute the most negative-order exposure?
+- How do acquisition channels, promotions, payment methods and products differ economically?
+- Which delivery and return patterns deserve investigation, with sufficient mature observations?
+- How do complete-window customer cohorts and two independently selected periods compare?
+- What return-cost avoidance and intervention cost would make a hypothetical action break even?
+
+**Workflow:** audited synthetic CSVs → MySQL / Python analysis → Power Query and DAX → native Power BI report → order evidence and decision checks.
+
 ## Colour refresh and comparison workspace
 
 Midnight blue, turquoise and coral, rounded panels, compact KPI cards and numbered navigation give the suite a consistent visual system. The new comparison page reconciles **40 native results** to order-level data and opens with August versus September 2026. See [the new design, controls and interview guide](docs/premium-dashboard-release.md).
@@ -64,6 +78,44 @@ These are four distinct analytical pages in the same native report, not four unr
 **Product and baskets — which products generate merchandise sales, units and pre-refund margin?**
 
 ![Product and baskets](docs/images/Product%20and%20baskets.png)
+
+## Dataset and approximate data volume
+
+**Approximately 30K orders and 60K item lines; exact committed snapshot below.** All eight source tables contain **102,107 rows combined**, occupying approximately **7.29 MB of uncompressed CSV** (decimal MB, excluding derived copies, reports and screenshots). These are different grains, so the combined row count is not a transaction count.
+
+| File | Rows | Grain / key |
+|---|---:|---|
+| `fact_orders.csv` | 30,000 | One order; `order_id` |
+| `fact_order_items.csv` | 60,209 | One product line; `line_id`, linked by `order_id` / `product_id` |
+| `dim_customer.csv` | 8,000 | One synthetic customer profile; `customer_id` |
+| `dim_product.csv` | 60 | One product; `product_id` |
+| `dim_category.csv` | 5 | One category; `category_id` |
+| `dim_channel.csv` | 5 | One acquisition channel; `channel_id` |
+| `dim_date.csv` | 638 | One calendar day; `date` |
+| `fact_marketing.csv` | 3,190 | One day × channel; (`date`, `channel_id`) |
+
+Order dates run from **1 January 2025 to 30 September 2026**, with a fixed observation snapshot of **30 September 2026**. The data is synthetic. Customer profiles are not necessarily purchasing customers; line rows are not units. Marketing contains **638 days × 5 channels = 3,190 rows**.
+
+[Field definitions, derived tables and eligibility rules](docs/data-dictionary.md) · [Source audit and hashes](data/validation.json)
+
+## Data architecture
+
+```mermaid
+flowchart LR
+  A["8 synthetic MySQL CSV exports"] --> B["Python source and accounting audit"]
+  B --> C["Enriched order, item and cohort CSVs"]
+  B --> D["MySQL 8 tables, views and diagnostics"]
+  C --> E["Power Query import and TMDL semantic model"]
+  E --> F["73 DAX measures and 12 Power BI pages"]
+  A --> G["Independent pandas notebooks"]
+  D --> H["SQL, Python and native DAX reconciliation"]
+  G --> H
+  F --> H
+```
+
+The MySQL and Python paths independently analyze the same snapshot. The report imports **CSV exports**, rather than querying a live MySQL service. Orders, items and marketing retain separate grains to prevent duplicated revenue or invented cost attribution.
+
+[Full pipeline, model relationships and control-table design](docs/architecture.md)
 
 ## Findings
 
@@ -120,7 +172,7 @@ Editable TMDL is under `powerbi/DecisionStudio.SemanticModel/definition`; PBIR p
 
 [Native DAX checks](tests/native_checks.dax) were executed against Desktop's semantic engine using Microsoft's ADOMD client. They reconcile totals, all 30 segment exposures/ranks/intervals, marketing blanks at unsupported grain, scenario boundaries and a nine-point sensitivity curve. [Verification evidence](docs/native-validation.json) includes source hashes. See [QA notes](docs/quality-assurance.md) for refresh, rendering and interaction checks.
 
-[Additional native queries](tests/commerce_checks.dax) reconcile the 25 new measures, five channels, five observed discount bands, two payment methods and all 60 products. They also test product/discount marketing blanks and status-filter intersections. [519 numeric comparisons passed](docs/commerce-native-validation.json). The [current measure definitions](powerbi/measures.dax) contain all 60 formulas.
+[Additional native queries](tests/commerce_checks.dax) reconcile the 25 new measures, five channels, five observed discount bands, two payment methods and all 60 products. They also test product/discount marketing blanks and status-filter intersections. [519 numeric comparisons passed](docs/commerce-native-validation.json). The [current measure definitions](powerbi/measures.dax) contain all 73 current formulas, including period comparisons.
 
 ## Metric contracts
 
@@ -138,16 +190,65 @@ Editable TMDL is under `powerbi/DecisionStudio.SemanticModel/definition`; PBIR p
 - **Discount band:** exact integer discount/gross boundaries. Zero gross is `No recognized sales`, distinct from a delivered zero-discount sale. Comparisons are descriptive, not causal promotion effects.
 - **Fulfilment denominator:** shipped orders include Delivered and In transit; payment-fee denominator is delivered eligible orders. `KEEPFILTERS` preserves the selected order-status intersection.
 
-## Files
+## Repository structure
 
-| Folder | Contents |
-|---|---|
-| `data/source`, `data/powerbi` | Eight source tables and validated dashboard imports |
-| `src`, `scripts`, `tests` | Production pipeline, reproduction and analytical QA |
-| `sql`, `notebooks` | Complete SQL rebuild and executed independent review |
-| `powerbi` | Native PBIX, editable PBIP/PBIR/TMDL and original theme |
-| `docs` | Findings, screenshots, QA, research and interview walkthrough |
-| `.github/workflows` | Reproduction and notebook checks for GitHub Actions |
+```text
+margin-atlas-mysql/                   # branch: codex/decision-studio
+├── README.md
+├── requirements.txt                  # pandas / notebook investigation
+├── data/
+│   ├── source/                       # 8 unchanged MySQL source exports
+│   │   ├── fact_orders.csv
+│   │   ├── fact_order_items.csv
+│   │   ├── fact_marketing.csv
+│   │   └── dim_*.csv                 # customer, product, category, channel, date
+│   ├── powerbi/                      # enriched facts, dimensions and audit outputs
+│   │   ├── FactOrders.csv
+│   │   ├── FactItems.csv
+│   │   ├── FactMarketing.csv
+│   │   ├── Cohorts.csv
+│   │   ├── DecisionSegments.csv
+│   │   └── SegmentMonths.csv
+│   └── validation.json               # source hashes and grain/accounting checks
+├── src/
+│   ├── audit_source.py               # keys, relationships and financial checks
+│   ├── build_decisions.py            # cohorts, segments and scenario inputs
+│   └── commerce_metrics.py           # item enrichment and exact discount bands
+├── scripts/
+│   ├── reproduce.py                  # rebuild exports, prepare SQL, run tests
+│   ├── configure_data_path.py        # portable Power BI CSV parameter
+│   ├── analyze_independently.py
+│   ├── analyze_commerce.py
+│   ├── run_mysql_checks.py
+│   └── verify_*_results.py           # native DAX evidence reconciliation
+├── sql/
+│   ├── 00_rebuild_mysql.sql          # schema, data, constraints and views
+│   ├── decision_workbench_mysql.sql
+│   ├── 20_business_diagnostics.sql
+│   └── 30_commerce_dashboards.sql
+├── notebooks/
+│   ├── 01_profitability_investigation.ipynb
+│   └── 02_commerce_dashboards.ipynb
+├── powerbi/
+│   ├── MarginAtlasDecisionStudio_Premium.pbix  # current 12-page report
+│   ├── DecisionStudio.pbip
+│   ├── DecisionStudio.Report/        # native PBIR pages, visuals and resources
+│   ├── DecisionStudio.SemanticModel/ # native TMDL tables, relationships and DAX
+│   └── measures.dax                  # readable export of current measures
+├── tests/                            # Python regressions and native DAX queries
+├── docs/
+│   ├── architecture.md               # pipeline, model and design decisions
+│   ├── data-dictionary.md            # volumes, fields, grains and metric rules
+│   ├── dashboard-suite.md
+│   ├── premium-dashboard-release.md
+│   ├── quality-assurance.md
+│   ├── interview-walkthrough.md
+│   ├── images/                       # existing native dashboard captures
+│   └── *validation.json              # recorded SQL / DAX / period checks
+└── .github/workflows/                # automated reproduction checks
+```
+
+This is a selected map of the committed files; wildcard entries group related files. Earlier PBIX releases remain in `powerbi/`. The repository's `main` branch contains the earlier MySQL implementation; the current suite is on `codex/decision-studio`.
 
 ## Originality and role alignment
 
