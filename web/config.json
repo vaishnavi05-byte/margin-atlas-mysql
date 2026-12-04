@@ -1,0 +1,73 @@
+{
+  "kind": "margin",
+  "title": "Margin Atlas",
+  "tagline": "Profitability & decisions",
+  "accent": "#46cbbd",
+  "accentDark": "#087e74",
+  "unit": "INR",
+  "sourceLabel": "Synthetic retail data",
+  "source": "Deterministic synthetic retail data \u00b7 MySQL analytical model",
+  "period": "January 2025 \u2013 September 2026",
+  "rowLabel": "orders",
+  "native": "Power BI",
+  "views": [
+    {
+      "id": "overview",
+      "title": "Business pulse",
+      "description": "Understand sales, contribution and the sources of negative order economics."
+    },
+    {
+      "id": "leakage",
+      "title": "Leakage explorer",
+      "description": "Find the category, region and channel combinations that deserve investigation."
+    },
+    {
+      "id": "scenario",
+      "title": "Scenario lab",
+      "description": "Test return-prevention assumptions against a break-even intervention cost."
+    },
+    {
+      "id": "orders",
+      "title": "Order evidence",
+      "description": "Trace the aggregate findings back to individual synthetic orders."
+    },
+    {
+      "id": "method",
+      "title": "About the analysis",
+      "description": "Metric definitions, source evidence and downloadable reports."
+    }
+  ],
+  "methodology": "The project models 30,000 synthetic orders with order-level net sales and contribution. Python prepares the snapshot; MySQL queries, an independent reconciliation and native Power BI evidence validate the analysis. The browser edition aggregates the same integer-paise order export.",
+  "scope": "Synthetic business data, not a real company or a claimed commercial outcome. Snapshot: 30 September 2026.",
+  "definitions": [
+    [
+      "Net sales",
+      "Gross sales less discounts and refunds. Values are in INR."
+    ],
+    [
+      "Contribution",
+      "Net sales less net product cost, fulfilment, payment fees and reverse logistics, before marketing and fixed overhead."
+    ],
+    [
+      "Negative exposure",
+      "Sum of the absolute contribution losses on orders whose contribution is negative. Positive orders are not netted against this diagnostic."
+    ],
+    [
+      "Scenario net benefit",
+      "Assumed preventable share of the mature-order return cost base, less intervention cost for every mature order in the selection. This is hypothetical sensitivity, not measured uplift."
+    ]
+  ],
+  "repo": "https://github.com/vaishnavi05-byte/margin-atlas-mysql",
+  "branch": "portfolio",
+  "download": "https://github.com/vaishnavi05-byte/margin-atlas-mysql/raw/refs/heads/portfolio/powerbi/MarginAtlasDecisionStudio_Premium.pbix",
+  "otherProjects": [
+    {
+      "name": "Olist Operations",
+      "url": "https://github.com/vaishnavi05-byte/ecommerce-sales-analysis"
+    },
+    {
+      "name": "Retail Customers",
+      "url": "https://github.com/vaishnavi05-byte/retail-customer-analytics-sql-python-excel"
+    }
+  ]
+}

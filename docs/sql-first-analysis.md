@@ -1,6 +1,6 @@
 # SQL-first analysis layer
 
-The SQL implementation independently prepares order/item marts, calendar/channel economics, complete-window cohorts, descriptive service/return diagnostics, segment rankings and scenario sensitivity. Python generation, validation, notebooks and report-authoring tools remain available and fully counted in GitHub language statistics. No Python is relabelled or excluded.
+The SQL implementation independently prepares order/item marts, calendar/channel economics, complete-window cohorts, descriptive service/return diagnostics, segment rankings and scenario sensitivity. Python generation, validation, notebooks and report-authoring tools support independent verification.
 
 ## Execute on an existing project database
 

@@ -5,7 +5,7 @@ on:
       project_ref:
         description: Project branch or commit to verify
         required: true
-        default: codex/decision-studio
+        default: portfolio
         type: string
 permissions:
   contents: read

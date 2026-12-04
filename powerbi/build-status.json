@@ -14,7 +14,7 @@
   "regression_tests_passed": 14,
   "mysql_cohort_and_grain_diagnostics_verified": true,
   "github_project_branch_published": true,
-  "github_branch": "https://github.com/vaishnavi05-byte/margin-atlas-mysql/tree/codex/decision-studio",
+  "github_branch": "https://github.com/vaishnavi05-byte/margin-atlas-mysql/tree/portfolio",
   "github_verified_platforms": [
     "ubuntu-latest",
     "windows-latest"
