@@ -63,11 +63,11 @@
   "otherProjects": [
     {
       "name": "Olist Operations",
-      "url": "https://github.com/vaishnavi05-byte/ecommerce-sales-analysis"
+      "url": "https://olist-operations-studio.vercel.app/"
     },
     {
       "name": "Retail Customers",
-      "url": "https://github.com/vaishnavi05-byte/retail-customer-analytics-sql-python-excel"
+      "url": "https://retail-customer-studio.vercel.app/"
     }
   ]
 }
