@@ -36,3 +36,8 @@ The fresh setup is separate from the original `margin_atlas` database on `main`.
 - [Interview demonstration](../docs/interview-walkthrough.md), [architecture](../docs/architecture.md) and [data dictionary](../docs/data-dictionary.md).
 
 These are recorded executions. Rechecking saved evidence does not claim a fresh MySQL run. The synthetic exposure is an investigation measure, not realized savings, and product merchandise margin is not net profit.
+
+
+## SQL-first implementation
+
+[Read the executable SQL analysis guide](../docs/sql-first-analysis.md) for the new marts, contracts, fixture-based MySQL workflow and preserved dashboard behavior.

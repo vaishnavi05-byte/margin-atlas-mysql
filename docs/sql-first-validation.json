@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "engine": "26.7.0",
+  "isolation": "Fresh temporary server at 127.0.0.1:3317; original databases untouched",
+  "checks": {
+    "margin_order_export_fields": 1170000,
+    "margin_cohort_customers": 6809,
+    "margin_segments_and_intervals": 30,
+    "margin_products": 60,
+    "rollback_mutation_tests": 1
+  },
+  "view_counts": {
+    "margin_sql_qa": 34
+  },
+  "source_hashes": {
+    "margin_orders": "7e279497d6cea0041660bf6420ed0cfd55a8852a40329f941cf00f41d455e25a"
+  },
+  "native_reports": "Existing PBIX, PBIR, TMDL, charts and exported CSVs preserved",
+  "project": "decision-studio"
+}

@@ -18,6 +18,10 @@ The included **synthetic** snapshot contains 30,000 orders, 60,209 line items an
 
 ![Business pulse](docs/images/Business%20pulse.png)
 
+## SQL analysis implementation
+
+The project includes an independently executable SQL analysis layer, with source-to-mart contracts and a MySQL integration workflow. **All Python remains present and counted.** [SQL implementation, execution steps and evidence](docs/sql-first-analysis.md).
+
 ## Project guide
 
 [Data volume](#dataset-and-approximate-data-volume) · [Architecture](#data-architecture) · [Repository structure](#repository-structure) · [Findings](#findings) · [Reproduce](#reproduce) · [Data dictionary](docs/data-dictionary.md)
