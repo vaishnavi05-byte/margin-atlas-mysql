@@ -24,7 +24,7 @@ The project includes an independently executable SQL analysis layer, with source
 
 ## Approximate data volume
 
-**Approximately 30K orders and 60K item lines; exact committed snapshot below.** All eight source tables contain **102,107 rows combined**, occupying approximately **7.29 MB of uncompressed CSV** (decimal MB, excluding derived copies, reports and screenshots). These are different grains, so the combined row count is not a transaction count.
+**Approximately 30K orders and 60K item lines; exact committed snapshot below.** All eight source tables contain **102,107 rows combined**, occupying approximately **7.19 MB of uncompressed CSV** (decimal MB, excluding derived copies, reports and screenshots). These are different grains, so the combined row count is not a transaction count.
 
 | File | Rows | Grain / key |
 |---|---:|---|

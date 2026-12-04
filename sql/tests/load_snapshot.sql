@@ -33,34 +33,44 @@ CREATE TABLE fact_marketing (
 );
 LOAD DATA LOCAL INFILE 'fixture/dim_channel.csv' INTO TABLE dim_channel
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES;
+LINES TERMINATED BY '\n' IGNORE 1 LINES
+(channel_id, @channel) SET channel = TRIM(TRAILING '\r' FROM @channel);
 LOAD DATA LOCAL INFILE 'fixture/dim_category.csv' INTO TABLE dim_category
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES;
+LINES TERMINATED BY '\n' IGNORE 1 LINES
+(category_id, @category) SET category = TRIM(TRAILING '\r' FROM @category);
 LOAD DATA LOCAL INFILE 'fixture/dim_customer.csv' INTO TABLE dim_customer
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES
+LINES TERMINATED BY '\n' IGNORE 1 LINES
 (customer_id, region, city_tier, acquisition_channel_id, @first_order_date)
-SET first_order_date = NULLIF(@first_order_date, '');
+SET first_order_date = NULLIF(TRIM(TRAILING '\r' FROM @first_order_date), '');
 LOAD DATA LOCAL INFILE 'fixture/dim_product.csv' INTO TABLE dim_product
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES;
+LINES TERMINATED BY '\n' IGNORE 1 LINES
+(product_id, category_id, product, list_price_paise, @unit_cost)
+SET unit_cost_paise = TRIM(TRAILING '\r' FROM @unit_cost);
 LOAD DATA LOCAL INFILE 'fixture/dim_date.csv' INTO TABLE dim_date
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES;
+LINES TERMINATED BY '\n' IGNORE 1 LINES
+(`date`, `month`, `year`, @month_number)
+SET month_number = TRIM(TRAILING '\r' FROM @month_number);
 LOAD DATA LOCAL INFILE 'fixture/fact_orders.csv' INTO TABLE fact_orders
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES
+LINES TERMINATED BY '\n' IGNORE 1 LINES
 (order_id, customer_id, order_date, category_id, channel_id, payment_method,
  promised_date, @delivered_date, status, gross_paise, discount_paise, refund_paise,
  cogs_paise, recovered_inventory_paise, fulfilment_paise, payment_fee_paise,
  reverse_logistics_paise, return_flag, late_flag, delivery_eligible, return_mature,
- new_customer, net_sales_paise, net_product_cost_paise, contribution_before_marketing_paise)
-SET delivered_date = NULLIF(@delivered_date, '');
+ new_customer, net_sales_paise, net_product_cost_paise, @contribution)
+SET delivered_date = NULLIF(@delivered_date, ''),
+    contribution_before_marketing_paise = TRIM(TRAILING '\r' FROM @contribution);
 LOAD DATA LOCAL INFILE 'fixture/fact_order_items.csv' INTO TABLE fact_order_items
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES;
+LINES TERMINATED BY '\n' IGNORE 1 LINES
+(line_id, order_id, product_id, quantity, gross_paise, discount_paise, @item_cogs)
+SET cogs_paise = TRIM(TRAILING '\r' FROM @item_cogs);
 LOAD DATA LOCAL INFILE 'fixture/fact_marketing.csv' INTO TABLE fact_marketing
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES;
+LINES TERMINATED BY '\n' IGNORE 1 LINES
+(`date`, channel_id, @spend) SET spend_paise = TRIM(TRAILING '\r' FROM @spend);
 CREATE SQL SECURITY INVOKER VIEW vw_order_economics AS SELECT * FROM fact_orders;

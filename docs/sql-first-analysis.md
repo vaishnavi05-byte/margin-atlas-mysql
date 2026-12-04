@@ -23,7 +23,7 @@ Run `sql/analytics/01_` through `06_` in numeric order. Then run `08_snapshot_as
 
 The **Execute SQL analytics** GitHub Actions workflow uses MySQL 8.4 in an isolated service container. It loads the committed snapshot with `sql/tests/load_snapshot.sql`, applies the SQL layer, executes the assertions, injects a deliberate financial mismatch in a transaction, requires rejection, and verifies rollback. Its TSV artifact contains actual SQL results. This workflow runs MySQL; the separate native-report workflow checks saved DAX evidence.
 
-`load_snapshot.sql` is a test loader for a new empty database, not an upgrade script for an existing database. It expects a `fixture/` directory containing the eight source CSVs with their committed CRLF line endings. It creates a reporting-equivalent fixture from those exports rather than claiming to regenerate the original business data.
+`load_snapshot.sql` is a test loader for a new empty database, not an upgrade script for an existing database. It expects a `fixture/` directory containing the eight source CSVs in either LF or CRLF format. It creates a reporting-equivalent fixture from those exports rather than claiming to regenerate the original business data.
 
 ## Verification and interview use
 

@@ -12,9 +12,14 @@
   "view_counts": {
     "margin_sql_qa": 34
   },
-  "source_hashes": {
+  "native_reports": "Existing PBIX, PBIR, TMDL, charts and exported CSVs preserved",
+  "project": "decision-studio",
+  "fixture_line_endings_tested": [
+    "LF",
+    "CRLF"
+  ],
+  "local_fixture_sha256": {
     "margin_orders": "7e279497d6cea0041660bf6420ed0cfd55a8852a40329f941cf00f41d455e25a"
   },
-  "native_reports": "Existing PBIX, PBIR, TMDL, charts and exported CSVs preserved",
-  "project": "decision-studio"
+  "newline_normalized_source_matches_main_git_blobs": true
 }

@@ -2,7 +2,7 @@
 
 ## Approximate data volume
 
-**Approximately 30K orders and 60K item lines; exact committed snapshot below.** All eight source tables contain **102,107 rows combined**, occupying approximately **7.29 MB of uncompressed CSV** (decimal MB, excluding derived copies, reports and screenshots). These are different grains, so the combined row count is not a transaction count.
+**Approximately 30K orders and 60K item lines; exact committed snapshot below.** All eight source tables contain **102,107 rows combined**, occupying approximately **7.19 MB of uncompressed CSV** (decimal MB, excluding derived copies, reports and screenshots). These are different grains, so the combined row count is not a transaction count.
 
 | File | Rows | Grain / key |
 |---|---:|---|
@@ -49,6 +49,6 @@ The source represents a fictional Indian D2C retailer in INR, with no partial re
 
 ## Main-branch files and evidence
 
-The eight files above are in [data/powerbi](../data/powerbi), exported by [python/21_export_powerbi_data.py](../python/21_export_powerbi_data.py). Their committed Git blob hashes match the eight source files audited by the current Decision Studio release. Counts and uncompressed sizes were independently recounted from those matching files on 4 December 2026.
+The eight files above are in [data/powerbi](../data/powerbi), exported by [python/21_export_powerbi_data.py](../python/21_export_powerbi_data.py). The exports contain the same records as the source files audited by the current Decision Studio release; LF/CRLF line endings may differ across checkouts. Counts and uncompressed sizes were independently recounted from the corresponding source records on 4 December 2026.
 
 [sql/15_verify_database.sql](../sql/15_verify_database.sql) contains table-count, item/order reconciliation, customer first-purchase and marketing-coverage queries. Original duplicate/repair logs are under [data/audit](../data/audit). The earlier report is `Margin Atlas.pbix`; the current twelve-page suite, enriched exports and native DAX evidence are on [codex/decision-studio](https://github.com/vaishnavi05-byte/margin-atlas-mysql/tree/codex/decision-studio).
