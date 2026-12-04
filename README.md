@@ -233,7 +233,9 @@ margin-atlas-mysql/                   # branch: codex/decision-studio
 │   ├── 00_rebuild_mysql.sql          # schema, data, constraints and views
 │   ├── decision_workbench_mysql.sql
 │   ├── 20_business_diagnostics.sql
-│   └── 30_commerce_dashboards.sql
+│   ├── 30_commerce_dashboards.sql
+│   ├── analytics/                    # SQL marts, cohorts, decisions and contracts
+│   └── tests/load_snapshot.sql       # isolated MySQL fixture loader
 ├── notebooks/
 │   ├── 01_profitability_investigation.ipynb
 │   └── 02_commerce_dashboards.ipynb
