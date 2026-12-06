@@ -17,6 +17,11 @@
       "description": "Understand sales, contribution and the sources of negative order economics."
     },
     {
+      "id": "profit-rca",
+      "title": "Profitability & cost bridge",
+      "description": "Trace gross merchandise value to contribution and identify where to investigate."
+    },
+    {
       "id": "leakage",
       "title": "Leakage explorer",
       "description": "Find the category, region and channel combinations that deserve investigation."

@@ -33,6 +33,7 @@ def build():
     payload = {}
     if kind == 'margin':
         path = 'data/powerbi/FactOrders.csv'
+        source = csv_rows(path)
         rows = [dict(id=r['order_id'], date=r['order_date'], month=r['month'],
                      region=r['region'], channel=r['channel'], category=r['category'],
                      sales=int(r['net_sales_paise']), contribution=int(r['contribution_before_marketing_paise']),
@@ -40,7 +41,27 @@ def build():
                      scenario_base=int(r['scenario_return_base_paise']),
                      returned=int(r['return_flag']), late=int(r['late_flag']),
                      eligible=int(r['delivery_eligible']), payment=r['payment_method'],
-                     status=r['status']) for r in csv_rows(path)]
+                     status=r['status']) for r in source]
+        fields = dict(gross='gross_paise', discount='discount_paise', refund='refund_paise',
+                      cogs='cogs_paise', recovery='recovered_inventory_paise',
+                      fulfilment='fulfilment_paise', fee='payment_fee_paise',
+                      reverse='reverse_logistics_paise')
+        dimensions = ('month', 'category', 'channel', 'region')
+        groups = {}
+        assert len({r['id'] for r in rows}) == len(rows)
+        for row, source_row in zip(rows, source):
+            c = {key: int(source_row[field]) for key, field in fields.items()}
+            assert row['sales'] == c['gross'] - c['discount'] - c['refund']
+            assert row['contribution'] == (row['sales'] - c['cogs'] + c['recovery']
+                                           - c['fulfilment'] - c['fee'] - c['reverse'])
+            assert row['exposure'] == max(0, -row['contribution'])
+            key = tuple(row[field] for field in dimensions)
+            group = groups.setdefault(key, dict(zip(dimensions, key)) | dict.fromkeys((*fields, 'contribution'), 0))
+            for field, value in c.items():
+                group[field] += value
+            group['contribution'] += row['contribution']
+        (WEB / 'analysis-data.json').write_text(
+            json.dumps({'costs': pack([groups[k] for k in sorted(groups)])}, separators=(',', ':')) + '\n', encoding='utf-8')
         assert len(rows) == 30000
         assert sum(r['sales'] for r in rows) == 14262289300
         assert sum(r['contribution'] for r in rows) == 6130249737

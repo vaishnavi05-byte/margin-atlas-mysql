@@ -2,6 +2,8 @@
 
 **[Open the interactive dashboard](https://margin-atlas-mysql.vercel.app/)** · Public browser demo · No sign-in required
 
+[Profitability bridge, leakage and scenario evidence](docs/decision-views.md)
+
 **SQL / MySQL · Python · Power BI / DAX**
 
 Investigate retail contribution leakage, inspect the orders behind it, and test the economics of a proposed intervention. This project combines an audited **synthetic** retail dataset with an interactive **12-page Power BI report**, an executable MySQL analysis layer and independent Python reconciliation.
